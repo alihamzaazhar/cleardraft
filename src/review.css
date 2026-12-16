@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light dark;
+  --canvas: light-dark(#f5f7f2, #121916);
+  --glow: light-dark(#dcefe3, #20382b);
+  --surface: light-dark(#fff, #1b2520);
+  --subtle: light-dark(#f6faf6, #202c25);
+  --line: light-dark(#dce4dd, #394a41);
+  --ink: light-dark(#17231f, #e5efe8);
+  --muted: light-dark(#55675d, #b3c5ba);
+  --accent: light-dark(#32694e, #9bdbb6);
+  --removed-bg: light-dark(#ffe3e0, #542c30);
+  --removed-ink: light-dark(#872e32, #ffbab8);
+  --added-bg: light-dark(#d9f3e2, #244b36);
+  --added-ink: light-dark(#1d5939, #acf0c5);
+  background: var(--canvas);
+  color: var(--ink);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+.app { background: radial-gradient(ellipse at 84% 8%, var(--glow), transparent 36%), var(--canvas); }
+header, .workspace { background: var(--surface); border-color: var(--line); }
+.editors, .panel + .panel, .panelHead, .panelFoot, .fidelity, .note { border-color: var(--line); }
+.panel + .panel, .modelChip, .check { background: var(--subtle); }
+.modelChip, .check { border-color: var(--line); }
+.intro p, .privacy, .panelHead > span, .panelFoot, .empty, .empty strong,
+.trust p, .note, .check small, .fidelityTitle > span, .modelChip, footer { color: var(--muted); }
+.panel textarea, .output, .note strong, footer span:first-child { color: var(--ink); }
+.intro h1 em, .eyebrow, .trust svg, .panelFoot button:not(:disabled), .fidelityTitle svg { color: var(--accent); }
+.safe { color: var(--accent) !important; }
+.caution, .modelError {
+  background: light-dark(#fff6e6, #3c2d20);
+  color: light-dark(#734719, #f3cc99);
+  border-color: var(--line);
+}
+.theme-picker, .review-toolbar, .review-toolbar label, .review-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .875rem;
+}
+.theme-picker { color: var(--muted); }
+.theme-picker select {
+  appearance: none;
+  background: var(--subtle);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  padding: 7px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+.review-toolbar { justify-content: space-between; flex-wrap: wrap; margin-bottom: 12px; }
+.review-toolbar input { accent-color: var(--accent); }
+.comparison { overflow-wrap: anywhere; }
+.removed, .added { border-radius: 3px; }
+.removed { background: var(--removed-bg); color: var(--removed-ink); }
+.added { background: var(--added-bg); color: var(--added-ink); text-underline-offset: .16em; }
+.review-legend > * { padding: 2px 7px; }
+.panel textarea:focus-visible, .comparison:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+@media (max-width: 540px) {
+  header { padding: 0 12px; gap: 8px; }
+  .headerRight { gap: 6px; }
+  .theme-picker span { position: absolute; clip-path: inset(50%); }
+  .brand { font-size: 16px; gap: 5px; }
+  .mark { width: 30px; height: 30px; }
+  .modelChip { font-size: 11px; padding: 5px 6px; }
+}
