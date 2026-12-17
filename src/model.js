@@ -7,10 +7,10 @@ export async function checkLocalModel() {
   return (await response.json()).data?.some(model => model.id === 'humanizer-12b');
 }
 
-export async function rewriteWithLocalModel(draft, onText) {
+export async function rewriteWithLocalModel(draft, onText, signal) {
   const {instr, sep} = __HUMANIZER_PROMPT__;
   const response = await fetch(`${MODEL_URL}/v1/completions`, {
-    method: 'POST',
+    method: 'POST', signal,
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({
       model: 'humanizer-12b',
